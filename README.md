@@ -1,103 +1,142 @@
-# Lean4Human Proof Workspace
+# First positions in a greedy triangle with shared factors
 
-**English** · [简体中文](#简体中文)
+## Original statement
 
-Lean4Human discovers open propositions and builds the **kernel-verified Human Knowledge Graph**. Logical space provides the philosophical foundation for this shared graph. Every intelligible structure has a logic. A claim that can be stated clearly as a closed Lean 4 proposition `P` can be formalized in the graph and settled by a Lean kernel-checked proof of `P` or `¬P` under its registered assumptions.
+Form a triangle with rows $r=0,1,\ldots$ and columns $0\le k\le r$. Start with $T(0,0)=2$. Fill each successive row from left to right. At $(r,k)$ choose the least unused positive integer whose greatest common divisor with **each** of the following earlier entries exceeds $1$.
 
-Use this template to host one closed formalizable Lean 4 proposition `P`. The target registry starts empty. A maintainer registers the source, its exact location and the Lean statement. Contributors can then submit a proof of either `P` or `¬ P`. To see which versions of the Books template and the Mathesis layer are installed, run `./tbook template status` from the repository root.
+* If $k<r$, include $T(r-1,k)$.
+* If $k>0$, include both $T(r-1,k-1)$ and $T(r,k-1)$.
 
-**Mathematics** and **Quantum & Theoretical Physics** lead the catalogue. Mathematical topics span number theory, combinatorics, graph theory, algebra, geometry, analysis, and probability. Physics topics include quantum information, Bell nonlocality, quantum channels, mathematical physics, bosonic Hamiltonian spectra, and statistical mechanics. Computation and any axiomatic science can contribute claims under the same closed-proposition criterion.
+Read the triangle in that order, numbering positions from $1$. The first ten entries are $2,4,6,8,10,12,14,16,18,3$.
 
-Each topic repository contributes one frozen proposition `P` to the Human Knowledge Graph. Its permanent problem ID leads back to the exact source and location. Inventories map relationships across a work’s statements, including reuse of existing results and derivation from other statements in the same work.
+For $n\ge 2$, write $I(n)$ for the first position occupied by $n$, and set $I(n)=-1$ if $n$ never occurs.
 
-The proof workflow compiles the submission with Lean 4, checks the exact proposition or its negation and restricts the axioms it may use. The container has a read-only root filesystem and resource limits. Network isolation is optional. NanoDa, a second Lean kernel replay and extra examples are off by default. Check the [original evidence](lean/PROOF_SUBMISSION.md#what-the-trusted-ci-standard-requires) to see which checks ran.
+Verify the following values for $2\le n\le 1068$. Each row begins with its first input $n$. After the bar come the values $I(n),I(n+1),\ldots$ in order. For example, $I(3)=10$ and $I(1051)=1000406$.
 
-Browse the Lean4Human problem catalog. [English catalog](https://lean4human.org/en/problems) · [简体中文题库](https://lean4human.org/zh/problems)
+2 ｜ 1, 10, 2, 19, 3, 11, 4, 15, 5, 37, 6, 106  
+14 ｜ 7, 14, 8, 67, 9, 211, 13, 16, 28, 160, 21, 25  
+26 ｜ 31, 22, 12, 570, 18, 704, 35, 29, 36, 17, 27, 864  
+38 ｜ 40, 30, 24, 947, 23, 1226, 34, 20, 44, 1082, 39, 52  
+50 ｜ 26, 48, 45, 1432, 49, 33, 43, 58, 50, 1597, 32, 1831  
+62 ｜ 54, 59, 55, 92, 38, 3003, 56, 69, 41, 2017, 57, 2486  
+74 ｜ 61, 70, 65, 42, 60, 2212, 66, 71, 73, 3656, 51, 79  
+86 ｜ 77, 82, 46, 3659, 72, 63, 78, 83, 85, 174, 76, 4006  
+98 ｜ 53, 47, 86, 1830, 68, 301, 64, 81, 90, 4371, 84, 4561  
+110 ｜ 91, 88, 62, 379, 87, 142, 99, 75, 100, 80, 89, 137  
+122 ｜ 104, 96, 105, 175, 74, 5051, 113, 97, 103, 8586, 98, 94  
+134 ｜ 114, 102, 115, 8386, 101, 14535, 93, 111, 118, 121, 110, 176  
+146 ｜ 119, 95, 120, 8779, 112, 9731, 108, 116, 109, 157, 107, 10154  
+158 ｜ 124, 127, 125, 159, 117, 10586, 129, 126, 130, 1653, 128, 122  
+170 ｜ 131, 144, 133, 11176, 132, 177, 134, 218, 135, 466, 136, 22579  
+182 ｜ 123, 221, 141, 194, 140, 154, 146, 239, 145, 11936, 147, 9317  
+194 ｜ 148, 139, 149, 23872, 150, 5995, 151, 240, 152, 385, 153, 195  
+206 ｜ 163, 143, 164, 155, 158, 25652, 165, 241, 166, 196, 162, 357  
+218 ｜ 167, 242, 156, 172, 168, 26336, 169, 197, 170, 27731, 171, 27029  
+230 ｜ 178, 180, 182, 30382, 181, 214, 183, 243, 184, 28208, 185, 31376  
+242 ｜ 186, 254, 187, 215, 188, 191, 189, 262, 190, 30139, 201, 179  
+254 ｜ 202, 193, 203, 22366, 204, 386, 205, 247, 206, 30881, 198, 216  
+266 ｜ 207, 263, 208, 33412, 200, 34192, 209, 264, 210, 199, 161, 34981  
+278 ｜ 223, 265, 213, 35779, 222, 37676, 224, 217, 138, 415, 225, 503  
+290 ｜ 226, 266, 227, 33936, 228, 235, 229, 219, 230, 473, 220, 438  
+302 ｜ 231, 270, 212, 236, 244, 38504, 245, 277, 237, 39341, 246, 40187  
+314 ｜ 249, 238, 250, 41329, 248, 280, 251, 278, 252, 173, 253, 258  
+326 ｜ 268, 286, 272, 445, 257, 42196, 273, 287, 274, 259, 261, 29161  
+338 ｜ 275, 288, 260, 305, 232, 469, 276, 282, 284, 43366, 267, 28441  
+350 ｜ 283, 289, 292, 44254, 269, 354, 296, 290, 297, 45151, 271, 233  
+362 ｜ 298, 279, 291, 345, 285, 46057, 299, 294, 300, 475, 293, 46972  
+374 ｜ 308, 303, 309, 442, 295, 48829, 234, 311, 316, 47896, 307, 281  
+386 ｜ 317, 312, 321, 50722, 310, 504, 315, 313, 322, 372, 304, 27730  
+398 ｜ 323, 255, 320, 52004, 314, 331, 324, 319, 325, 520, 318, 87991  
+410 ｜ 328, 337, 326, 501, 329, 381, 332, 338, 256, 49777, 333, 53302  
+422 ｜ 334, 339, 335, 382, 336, 506, 341, 306, 342, 54616, 340, 55612  
+434 ｜ 330, 351, 343, 562, 344, 53633, 346, 356, 192, 80602, 347, 398  
+446 ｜ 348, 364, 349, 33670, 350, 553, 352, 365, 360, 358, 361, 79402  
+458 ｜ 362, 366, 353, 83437, 359, 30617, 368, 355, 369, 161597, 363, 507  
+470 ｜ 370, 378, 374, 587, 367, 399, 375, 392, 376, 85079, 371, 441  
+482 ｜ 388, 384, 389, 400, 377, 86321, 390, 393, 373, 164452, 391, 536  
+494 ｜ 395, 383, 396, 533, 394, 166177, 397, 406, 402, 202567, 387, 410  
+506 ｜ 403, 412, 404, 186547, 401, 534, 417, 421, 418, 327, 405, 622  
+518 ｜ 414, 422, 411, 204481, 413, 195180, 419, 409, 424, 667, 420, 596  
+530 ｜ 425, 435, 416, 595, 423, 426, 430, 436, 431, 444, 427, 207691  
+542 ｜ 432, 451, 433, 428, 434, 209629, 447, 452, 429, 605, 448, 539  
+554 ｜ 449, 440, 454, 211576, 450, 630, 439, 464, 459, 213532, 446, 380  
+566 ｜ 460, 437, 461, 215497, 453, 265858, 443, 465, 462, 456, 463, 213537  
+578 ｜ 477, 482, 455, 540, 478, 657, 479, 457, 480, 33657, 468, 641  
+590 ｜ 458, 483, 485, 218795, 481, 470, 490, 495, 486, 315616, 484, 221446  
+602 ｜ 476, 496, 491, 488, 492, 141240, 493, 500, 487, 666, 494, 233587  
+614 ｜ 509, 499, 489, 225457, 302, 226914, 510, 513, 511, 567, 512, 531  
+626 ｜ 517, 514, 518, 471, 508, 324416, 522, 515, 523, 564, 516, 474  
+638 ｜ 519, 526, 524, 231541, 525, 229504, 505, 527, 529, 113361, 528, 1061  
+650 ｜ 530, 546, 542, 329267, 543, 565, 544, 547, 541, 331706, 521, 150432  
+662 ｜ 550, 472, 551, 532, 545, 537, 555, 548, 556, 1107, 549, 152085  
+674 ｜ 557, 559, 561, 227482, 407, 568, 560, 580, 552, 225466, 558, 593  
+686 ｜ 573, 581, 576, 703, 563, 336611, 577, 574, 578, 599, 575, 991  
+698 ｜ 584, 582, 566, 442271, 579, 678, 554, 600, 585, 602, 583, 341552  
+710 ｜ 589, 609, 590, 597, 502, 594, 497, 615, 591, 449827, 592, 603  
+722 ｜ 611, 616, 612, 571, 586, 112856, 607, 617, 613, 944, 608, 455536  
+734 ｜ 619, 572, 620, 1108, 610, 458404, 624, 642, 625, 461281, 614, 628  
+746 ｜ 626, 645, 588, 638, 618, 464167, 623, 651, 643, 635, 601, 467062  
+758 ｜ 647, 621, 606, 184528, 644, 639, 648, 636, 649, 741, 646, 492529  
+770 ｜ 627, 652, 655, 495511, 650, 598, 659, 637, 660, 992, 629, 1155  
+782 ｜ 631, 653, 661, 664, 654, 498502, 662, 673, 634, 408, 656, 780  
+794 ｜ 669, 672, 670, 205761, 640, 1036, 663, 682, 680, 1015, 681, 538  
+806 ｜ 633, 688, 684, 516637, 671, 512579, 569, 689, 658, 701, 668, 1038  
+818 ｜ 685, 674, 686, 399778, 683, 522754, 692, 687, 675, 295916, 632, 520439  
+830 ｜ 695, 690, 696, 535, 691, 739, 677, 705, 697, 198765, 676, 781  
+842 ｜ 698, 711, 699, 665, 706, 713, 693, 720, 700, 716, 707, 42778  
+854 ｜ 708, 710, 718, 547582, 694, 443152, 709, 712, 722, 527879, 719, 778  
+866 ｜ 723, 725, 714, 1156, 721, 820, 729, 726, 679, 738, 724, 530966  
+878 ｜ 730, 727, 731, 541321, 728, 538204, 732, 744, 733, 552827, 715, 751  
+890 ｜ 734, 745, 735, 1083, 736, 498, 737, 749, 747, 742, 746, 1486  
+902 ｜ 757, 750, 761, 795, 748, 555986, 762, 759, 702, 233053, 758, 1204  
+914 ｜ 768, 764, 769, 752, 760, 562331, 717, 765, 770, 861, 753, 755  
+926 ｜ 771, 766, 772, 664129, 743, 776, 773, 783, 774, 796, 763, 420780  
+938 ｜ 775, 784, 756, 901154, 767, 904, 786, 777, 787, 730271, 785, 903  
+950 ｜ 794, 789, 791, 636186, 788, 818, 801, 782, 802, 792, 797, 951  
+962 ｜ 754, 798, 807, 836, 790, 763253, 808, 799, 803, 636756, 800, 816  
+974 ｜ 809, 740, 810, 913277, 804, 1205, 793, 805, 811, 920047, 806, 837  
+986 ｜ 812, 815, 813, 1177, 814, 326188, 826, 824, 827, 859, 825, 951511  
+998 ｜ 828, 823, 831, 833, 829, 1541, 841, 830, 842, 1084, 832, 907864  
+1010 ｜ 835, 839, 834, 413909, 840, 604, 843, 846, 844, 972316, 838, 934841  
+1022 ｜ 848, 855, 849, 872, 845, 946, 850, 856, 851, 419629, 847, 547603  
+1034 ｜ 852, 862, 853, 1892, 854, 684677, 779, 866, 868, 857, 821, 878  
+1046 ｜ 869, 881, 870, 980701, 817, 1000406, 876, 874, 883, 879, 867, 899  
+1058 ｜ 884, 887, 871, 987716, 882, 991937, 885, 873, 875, 1176, 886
 
-## Set up a workspace
+## Source or original work
 
-The template already contains the proof workflows and pinned Lean environment. If you used **Use this template** to create a repository, bind the empty registry and both tool configuration files to its repository name before registering a target. Then check the installed layout from the repository root. [Instance setup](PROJECT.md#merge-rules-for-proof-prs) · [How to register a proposition](lean/PROPOSITION.md)
+Michael S. Branicky supplied the inverse sequence, the position table and the generator for Scott R. Shannon’s triangle. N. J. A. Sloane set out the three neighborhood cases.
 
-```sh
-bash docs/layer-mathesis/mathesis check --layout-only
-```
+## Definitions and assumptions
 
-The layout check reads `lean/targets.json`. With an empty registry, it reports `workspace-installed` and `research_ready: false`. Proof submissions open once the maintainer registers the target and marks it ready. The proposition is undecided while there is no verified solution, including after a failed build. A verified proof of the proposition gives `proved`. A verified proof of its negation gives `disproved`.
+Number the positions continuously across rows. In particular, $I(2)=1$. The table includes both endpoints.
 
-A proof can opt into the official trureturing library. The proof workflow resolves the version requested in the solution. [Choose an upstream version](lean/PROOF_SUBMISSION.md#use-a-theorem-from-trureturing)
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
-## Try the examples
+## Original paper
 
-- Copy the Mathesis LaTeX manuscript to your writing directory and supply your authors, statement and references. [Sample manuscript](docs/layer-mathesis/manuscript/note.tex)
-- With Lean installed, run `lake exe cache get && lake build Solution` inside `lean/demo/` to compile a proof of the binomial square identity for all integers. The demo is a standalone practice exercise. [Demo statement](lean/demo/Target.lean) · [Worked proof](lean/demo/Solution.lean)
+First positions in the greedy common factor triangle starting at two
 
-## Submit a proof
+https://raw.githubusercontent.com/oeis/oeisdata/9b59c758280f870fb681f548fc4827e5ee2fc91c/seq/A397/A397297.seq
 
-1. Find the ready target ID and source location in `lean/targets.json`. Read the exact proposition in `lean/targets/<id>/Target.lean`.
-2. To prepare a local editor workspace, [build the CLI](lean/PROOF_SUBMISSION.md#prepare-and-submit) at the `harness_revision` in `lean/targets.json`. Run `mathesis-proof-harness paper-prepare . <id>` from the repository root with the registered ID.
-3. Import `Target` in `lean/proofs/<id>/Solution.lean`. To prove the proposition, declare `wishpool_solution : wishpool_target_prop`. To disprove it, declare `wishpool_disproof : ¬ wishpool_target_prop`. If you have a counterexample, use it to derive the negation in Lean. Place any helper modules under `lean/proofs/<id>/Modules/`.
-4. Enable Actions in your fork and push the branch containing your solution and helpers. In your fork’s Actions tab, open the **Paper target contribution** run for the commit you pushed and check the **Fork proof precheck** job. Once it passes for your latest commit, open a pull request against `main`. If you opened one early, close it and open a new PR from the same branch. You can also reopen the original PR to keep its discussion. Read **Mathesis paper proof** on the current PR commit. Open the linked run to see the original proof receipt. In a Lean4Human topic, the portal records whether Lean verified the proposition or its negation.
+Paper 6b2bb6aeca2843b0b39969ec / 7 / root
 
-For a worked submission and the repository's branch and PR conventions, see the [proof submission guide](lean/PROOF_SUBMISSION.md) and [contributing guide](PROJECT.md#contributing). Contributors confirm CC BY 4.0 for original proof contributions in the PR body. [Content contribution terms](PROJECT.md#content-contribution-terms)
+SHA-256: b9add8d58a5670ba4e6e61e11311e3d130e9e16510c11465a04e4b0426ccf788
 
-In a Lean4Human topic repository, the first verified proof or disproof merged into protected `main` settles the proposition. Lean4Human permanently records the author's GitHub identity in its ledger using the account's immutable numeric ID, and the author becomes the topic maintainer. After that merge, only the first author or users with write, maintain, or admin access to the topic repository may submit CI-verified updates. Lean4Human automatically closes PRs targeting `main` from other authors. [Attribution and merge rules](https://github.com/the-omega-institute/lean4human/issues/133)
+Michael S. Branicky, OEIS A397297, revision seven, lines two to five and seven, first positions and linked table. Lines eight to sixteen give the first sixty eight outputs. Line nineteen fixes the offset.
 
-Read how Lean4Human verifies proofs and assigns credit. Explore inventories of complete works and their links to propositions. The Honors Hall recognizes first verified solutions on Lean4Human and contributions to paper mapping. [Story](https://lean4human.org/en/story) · [Charted Papers & Works](https://lean4human.org/en/papers) · [Honors Hall](https://lean4human.org/en/leaderboard)
-
-Link the GitHub account you use to submit proofs to see your first accepted solutions and later verified PRs under **My verified solutions**. [Account Honors & Verified Solutions](https://lean4human.org/en/account)
-
-To correct credit for a proof or disproof, select **Report an attribution error on GitHub (public)** on its problem page.
-
-In the A008365 example, the maintainer registered Detlefs's conjecture and a contributor used 17 as a counterexample. The solution-only PR received a `disproved` receipt. GitHub blocked a separate PR that also changed the target. [Registered proposition](https://github.com/the-omega-institute/lean4human-prover-example-a008365/pull/2) · [Verified disproof](https://github.com/the-omega-institute/lean4human-prover-example-a008365/pull/4) · [Rejected target change](https://github.com/the-omega-institute/lean4human-prover-example-a008365/pull/5)
-
-## 简体中文
-
-[English](#lean4human-proof-workspace) · **简体中文**
-
-Lean4Human 致力于发现未知命题，共同构建**机器可核验的人类知识图谱**。逻辑空间是这张统一图谱的哲学基础。每一种可理解的结构都有其逻辑。能够清楚表述为闭合 Lean 4 命题 `P` 的主张都可以形式化并纳入图谱，由 Lean 内核核验 `P` 或 `¬P` 的证明，在已登记的假设下确定结论。
-
-这个模板供每个下游项目承载一个可形式化为闭合 Lean 4 命题的 `P`。模板自带空的目标登记表。创建项目后，维护者提交命题原文、出处和 Lean 陈述，贡献者可以用 Lean 证明 `P` 或 `¬ P`。克隆后，在仓库根目录用 `./tbook template status` 查看书库和 Mathesis 两层的安装状态。
-
-**数学**与**量子及理论物理**是题库的主要领域。数学涵盖数论、组合数学、图论、代数、几何、分析和概率。物理涵盖量子信息、Bell 非定域性、量子信道、数理物理、玻色哈密顿量的谱和统计力学。计算科学和其他公理化科学的主张也适用同一闭合命题准入条件。
-
-每个题仓在 Lean4Human 的人类知识图谱中保存一个已冻结的命题 `P`。通过永久题号可回查命题的确切来源及原文定位。作品清单记录陈述之间的关系，包括复用已有结果和从同一作品的其他条目推导。
-
-题仓用 Lean 4 编译解答，核对证明的目标恰好是原命题或其否定，并检查所用公理是否在许可范围内。容器的根文件系统只读，资源用量受限，不强制断网。NanoDa、二次 Lean 内核回放和额外样例默认均关闭。请查看[原始证据](lean/PROOF_SUBMISSION.md#what-the-trusted-ci-standard-requires)确认实际执行的检查。
-
-可在 Lean4Human 题库浏览命题。[简体中文题库](https://lean4human.org/zh/problems) · [English catalog](https://lean4human.org/en/problems)
-
-### 初始化与本地检查
-
-模板已包含证明工作流和固定版本的 Lean 环境。手动从模板建仓后，先将空的命题登记表和两份工具配置绑定到新仓，再从仓库根目录检查布局。[实例初始化](PROJECT.md#命题-pr-的合并规则) · [命题准备指南](lean/PROPOSITION.md)
-
-```sh
-bash docs/layer-mathesis/mathesis check --layout-only
-```
-
-布局检查读取 `lean/targets.json`。登记表为空时，安装报告为 `workspace-installed`、`research_ready: false`。维护者登记并开放唯一命题后才接受证明。登记后，解答可以暂空，结论为待定。Lean 验证原命题后记为成立（`proved`），验证同一命题的否定后记为不成立（`disproved`）。编译失败时仍为待定。
-
-解答可以按需启用 trureturing 官方库。证明工作流在验证本次提交时解析解答指定的版本。[选择上游版本](lean/PROOF_SUBMISSION.md#使用-trureturing-定理)
-
-### 本地样稿与 Lean demo
-
-- `docs/layer-mathesis/manuscript/note.tex` 是 Mathesis 的 LaTeX 样稿。复制到自己的写作目录，填写实际作者、陈述和参考文献。
-- `lean/demo/` 是初始化安装的独立 Lean 练习。已安装 Lean 的贡献者可以在该目录运行 `lake exe cache get && lake build Solution`，编译对任意整数成立的完全平方公式。这个练习的命题与解答只用于演示。[命题](lean/demo/Target.lean) · [解答](lean/demo/Solution.lean)
-
-### 提交证明
-
-1. 从 `lean/targets.json` 找到已开放的命题 ID 与原文定位，并阅读 `lean/targets/<id>/Target.lean`。
-2. 如需本地编辑环境，按 `lean/targets.json` 的 `harness_revision` [构建命令行工具](lean/PROOF_SUBMISSION.md#prepare-and-submit)。在仓库根目录运行 `mathesis-proof-harness paper-prepare . <id>` 生成 Lake 工作区。将 `<id>` 换成登记表中的 ID。
-3. 在 `lean/proofs/<id>/Solution.lean` 导入 `Target`，选择一个方向。证明原命题时声明 `wishpool_solution : wishpool_target_prop`，否证时声明 `wishpool_disproof : ¬ wishpool_target_prop`。给出反例时，用它推出原命题的否定。需要辅助模块时放在 `lean/proofs/<id>/Modules/`。
-4. 在自己的 fork 启用 Actions，推送只包含解答及辅助模块的分支。在 fork 的 Actions 页面打开本次提交的 **Paper target contribution** 运行，确认最新提交的 **Fork proof precheck** 通过后，向题仓的 `main` 发起 PR。如果已经提前开了 PR，关闭后从同一分支新开一个即可。想保留讨论，也可以重新打开原 PR。查看当前提交的 **Mathesis paper proof** 检查结果。打开对应运行可查看原始回执。在 Lean4Human 题仓中，门户记录 Lean 验证的是原命题还是其否定。
-
-具体示例见 [Mathesis 解答提交指南](lean/PROOF_SUBMISSION.md)。提交人在 PR 正文确认对原创证明贡献采用 CC BY 4.0。[内容共创协议](PROJECT.md#内容共创协议) · [贡献与协作规范](CONTRIBUTING.md)
-
-在 Lean4Human 题仓中，首个通过验证并合入受保护 `main` 分支的证明或否证确定命题的结论。Lean4Human 用作者 GitHub 账号不可变的数字 ID 将其身份永久记入账本，作者成为题仓维护者。此后，只有首证作者或拥有该题仓 `write`、`maintain` 或 `admin` 权限的用户可以提交经 CI 验证的更新。Lean4Human 会自动关闭其他作者发往 `main` 的 PR。[署名与合并规则](https://github.com/the-omega-institute/lean4human/issues/133)
-
-了解 Lean4Human 如何核验证明和记录署名，并查阅完整作品的清单及其关联命题。荣耀殿堂表彰本站首解和文献测绘贡献。[故事](https://lean4human.org/zh/story) · [文献测绘成果](https://lean4human.org/zh/papers) · [荣耀殿堂](https://lean4human.org/zh/leaderboard)
-
-绑定提交证明时使用的 GitHub 账户，即可在「我的已验证解答」中查看获接纳的首解和后续通过验证的 PR。[个人荣誉与已验证解答](https://lean4human.org/zh/account)
-
-如需更正证明或否证的署名，请在对应题页选择「向 GitHub 公开反馈署名错误」。
-
-A008365 示例先固定 Detlefs 猜想，再用 17 构造反例。只提交解答的 PR 得到了 `disproved` 回执；另一条 PR 同时改动了目标文件，GitHub 阻止了合并。[登记命题](https://github.com/the-omega-institute/lean4human-prover-example-a008365/pull/2) · [提交否证](https://github.com/the-omega-institute/lean4human-prover-example-a008365/pull/4) · [拒绝改题](https://github.com/the-omega-institute/lean4human-prover-example-a008365/pull/5)
+%S A397297 1,10,2,19,3,11,4,15,5,37,6,106,7,14,8,67,9,211,13,16,28,160,21,25,31,
+%T A397297 22,12,570,18,704,35,29,36,17,27,864,40,30,24,947,23,1226,34,20,44,
+%U A397297 1082,39,52,26,48,45,1432,49,33,43,58,50,1597,32,1831,54,59,55,92
+%N A397297 Index of n in A397219, or -1 if n never appears.
+%C A397297 It is conjectured that every number >= 2 appears in A397219.
+%H A397297 Michael S. Branicky, <a href="/A397297/b397297.txt">Table of n, a(n) for n = 2..1068</a>
+%o A397297 (Python) # uses code/imports in A397219
+%o A397297 def agen(): # generator of terms
+%o A397297     adict, m = dict(), 2
+%o A397297     for k, ak in enumerate(A397219_gen(), 1):
+%o A397297         adict[ak] = k
+%o A397297         while m in adict:
+%o A397297             yield adict[m]
+%o A397297             m += 1
+%o A397297 print(list(islice(agen(), 68)))
